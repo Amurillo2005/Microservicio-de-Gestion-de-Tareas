@@ -1,10 +1,8 @@
 package com.example.microservicio_gestion_de_tareas_jpa.Service.Job;
 
-import java.util.Optional;
+
 import java.util.UUID;
-
 import org.springframework.stereotype.Service;
-
 import com.example.microservicio_gestion_de_tareas_jpa.DTO.JobDTO;
 import com.example.microservicio_gestion_de_tareas_jpa.Exception.TaskNotFoundException;
 import com.example.microservicio_gestion_de_tareas_jpa.Mapper.JobMapper;
