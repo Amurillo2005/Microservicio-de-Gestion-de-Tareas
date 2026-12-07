@@ -44,7 +44,19 @@ public class Job {
     private LocalDateTime scheduledAt;
     
     @Column(name = "created_at", nullable = false)
-    private LocalDateTime createdAt; 
+    private LocalDateTime createdAt;
+
+    @Column(name = "started_at")
+    private LocalDateTime startedAt;
+
+    @Column(name = "locked_until")
+    private LocalDateTime lockedUntil;
+
+    @Column(name = "attempts")
+    private Integer attempts = 0;
+
+    @Column(name = "next_attempt_at")
+    private LocalDateTime nextAttemptAt;
 
     @PrePersist
     public void prePersist(){
