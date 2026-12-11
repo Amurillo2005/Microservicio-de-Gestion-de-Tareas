@@ -23,8 +23,8 @@ public class ReportService {
         LocalDateTime fechaGeneracion = LocalDateTime.now();
         System.out.println("------ REPORTE DE TAREAS COMPLETADAS ------");
         List<TaskDTO> completedTasks =taskService.getTasksByStatus(TaskStatus.COMPLETED);
-        System.out.println("Total de tareas completadas: " + completedTasks.size());
         System.out.println("Fecha de generacion del reporte: " + fechaGeneracion);
+        System.out.println("Total de tareas completadas: " + completedTasks.size());
 
         if(completedTasks.isEmpty()){
             System.out.println("No hay tareas completadas");

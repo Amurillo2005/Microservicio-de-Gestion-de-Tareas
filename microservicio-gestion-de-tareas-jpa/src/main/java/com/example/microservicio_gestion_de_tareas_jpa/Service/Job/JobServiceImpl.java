@@ -5,6 +5,7 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import com.example.microservicio_gestion_de_tareas_jpa.DTO.JobDTO;
 import com.example.microservicio_gestion_de_tareas_jpa.Exception.TaskNotFoundException;
+import com.example.microservicio_gestion_de_tareas_jpa.JobType.JobType;
 import com.example.microservicio_gestion_de_tareas_jpa.Mapper.JobMapper;
 import com.example.microservicio_gestion_de_tareas_jpa.Model.Job;
 import com.example.microservicio_gestion_de_tareas_jpa.Model.Task;
@@ -25,9 +26,22 @@ public class JobServiceImpl implements JobService {
 
     @Override
     public JobDTO scheduleJob(UUID taskId, JobDTO jobDTO) {
+        if (jobDTO.getType() != JobType.DUE_DATE_REMINDER) {
+            throw new IllegalArgumentException("Este endpoint solamente permite programar recordatorios");
+        }
+
         Task task = repoTask.findById(taskId).orElseThrow(() -> new TaskNotFoundException("No se encontró la tarea con el id: " + taskId));
         Job job = mapper.toEntity(jobDTO);
         job.setTaskId(task.getId());
+        return mapper.toDTO(repo.save(job));
+    }
+
+    @Override
+    public JobDTO scheduleReport(JobDTO jobDTO) {
+        if(jobDTO.getType() != JobType.COMPLETED_TASKS_REPORT){
+            throw new IllegalArgumentException("El tipo de trabajo debe ser COMPLETED_TASKS_REPORT");
+        }
+        Job job = mapper.toEntity(jobDTO);
         return mapper.toDTO(repo.save(job));
     }
 }

@@ -17,6 +17,8 @@ public class JobDTO {
 
     private UUID id;
 
+    private UUID taskId;
+
     @NotNull
     private JobType type;
 

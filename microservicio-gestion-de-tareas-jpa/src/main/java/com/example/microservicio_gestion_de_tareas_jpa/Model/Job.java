@@ -29,7 +29,7 @@ public class Job {
     @Column (name = "id", nullable = false)
     private UUID id;
 
-    @Column(name = "task_id", nullable = false)
+    @Column(name = "task_id", nullable = true)
     private UUID taskId;
 
     @Enumerated(EnumType.STRING)

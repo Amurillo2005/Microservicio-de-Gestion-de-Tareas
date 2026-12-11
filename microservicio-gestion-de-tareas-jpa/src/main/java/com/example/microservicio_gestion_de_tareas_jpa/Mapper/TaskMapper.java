@@ -13,7 +13,9 @@ public class TaskMapper {
 
         task.setTitle(taskDTO.getTitle());
         task.setDescription(taskDTO.getDescription());
-        task.setStatus(taskDTO.getStatus());
+        if (taskDTO.getStatus() != null) {
+            task.setStatus(taskDTO.getStatus());
+        }
         task.setAssignedTo(taskDTO.getAssignedTo());
         task.setDueDate(taskDTO.getDueDate());
 

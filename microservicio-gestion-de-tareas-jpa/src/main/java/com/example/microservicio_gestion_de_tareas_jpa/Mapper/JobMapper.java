@@ -11,6 +11,7 @@ public class JobMapper {
     public Job toEntity(JobDTO jobDTO){
         Job job = new Job();
 
+        job.setTaskId(jobDTO.getTaskId());
         job.setType(jobDTO.getType());
         job.setScheduledAt(jobDTO.getScheduledAt());
 
@@ -21,7 +22,7 @@ public class JobMapper {
     public JobDTO toDTO(Job job){
         JobDTO jobDTO = new JobDTO();
 
-        jobDTO.setId(job.getId());
+        jobDTO.setTaskId(job.getTaskId());
         jobDTO.setScheduledAt(job.getScheduledAt());
         jobDTO.setType(job.getType());
 

@@ -27,4 +27,12 @@ public class JobController {
         JobDTO jobCreated = jobService.scheduleJob(taskId, jobDTO);
         return ResponseEntity.created(URI.create("/jobs/" + jobCreated.getId())).body(jobCreated);
     }
+
+    @PostMapping("/schedule")
+    public ResponseEntity<JobDTO> scheduleReport(@Valid @RequestBody JobDTO jobDTO) {
+
+        JobDTO jobCreated = jobService.scheduleReport(jobDTO);
+
+        return ResponseEntity.created(URI.create("/jobs/" + jobCreated.getId())).body(jobCreated);
+    }
 }
