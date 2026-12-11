@@ -1,8 +1,7 @@
 package com.example.microservicio_gestion_de_tareas_jpa.DTO;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.UUID;
-
 import com.example.microservicio_gestion_de_tareas_jpa.TaskStatus.TaskStatus;
 import com.example.microservicio_gestion_de_tareas_jpa.Validation.OnCreate;
 import com.example.microservicio_gestion_de_tareas_jpa.Validation.OnUpdate;
@@ -31,5 +30,5 @@ public class TaskDTO {
     @Size(max = 100)
     private String assignedTo;
 
-    private LocalDate dueDate;
+    private LocalDateTime dueDate;
 }

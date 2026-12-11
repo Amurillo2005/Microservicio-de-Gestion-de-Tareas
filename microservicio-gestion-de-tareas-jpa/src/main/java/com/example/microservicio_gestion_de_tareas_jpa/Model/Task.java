@@ -16,6 +16,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 import com.example.microservicio_gestion_de_tareas_jpa.TaskStatus.TaskStatus;
 
 import java.util.UUID;
@@ -51,5 +53,5 @@ public class Task {
     private String assignedTo;
 
     @Column (name = "due_date")
-    private LocalDate dueDate;
+    private LocalDateTime dueDate;
 }

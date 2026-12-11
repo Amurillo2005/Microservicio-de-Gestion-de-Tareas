@@ -33,6 +33,9 @@ public class JobServiceImpl implements JobService {
         Task task = repoTask.findById(taskId).orElseThrow(() -> new TaskNotFoundException("No se encontró la tarea con el id: " + taskId));
         Job job = mapper.toEntity(jobDTO);
         job.setTaskId(task.getId());
+        if (job.getScheduledAt().isAfter(task.getDueDate())) {
+            throw new IllegalArgumentException("La fecha de programación del recordatorio no puede ser posterior a la fecha de vencimiento de la tarea");
+        }
         return mapper.toDTO(repo.save(job));
     }
 
