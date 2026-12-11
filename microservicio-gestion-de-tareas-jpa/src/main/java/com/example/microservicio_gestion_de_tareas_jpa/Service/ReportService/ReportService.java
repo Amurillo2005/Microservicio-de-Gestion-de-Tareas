@@ -35,6 +35,7 @@ public class ReportService {
             System.out.println("Id: " + task.getId());
             System.out.println("Titulo: " + task.getTitle());
             System.out.println("Descripcion: " + task.getDescription());
+            System.out.println("Estado: " + task.getStatus());
             System.out.println("Asignado a: " + task.getAssignedTo());
             System.out.println("Fecha de vencimiento: " + task.getDueDate());
         }

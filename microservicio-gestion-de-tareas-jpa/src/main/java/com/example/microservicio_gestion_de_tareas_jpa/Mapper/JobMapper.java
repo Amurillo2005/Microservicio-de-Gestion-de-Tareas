@@ -22,6 +22,7 @@ public class JobMapper {
     public JobDTO toDTO(Job job){
         JobDTO jobDTO = new JobDTO();
 
+        jobDTO.setId(job.getId());
         jobDTO.setTaskId(job.getTaskId());
         jobDTO.setScheduledAt(job.getScheduledAt());
         jobDTO.setType(job.getType());
