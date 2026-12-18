@@ -17,6 +17,7 @@ public class TaskMapper {
             task.setStatus(taskDTO.getStatus());
         }
         task.setAssignedTo(taskDTO.getAssignedTo());
+        task.setAssignedEmail(taskDTO.getAssignedEmail());
         task.setDueDate(taskDTO.getDueDate());
 
         return task;
@@ -31,6 +32,7 @@ public class TaskMapper {
         taskDTO.setDescription(task.getDescription());
         taskDTO.setStatus(task.getStatus());
         taskDTO.setAssignedTo(task.getAssignedTo());
+        taskDTO.setAssignedEmail(task.getAssignedEmail());
         taskDTO.setDueDate(task.getDueDate());
 
         return taskDTO;
