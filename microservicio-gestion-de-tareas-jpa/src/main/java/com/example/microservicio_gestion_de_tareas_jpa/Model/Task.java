@@ -14,8 +14,6 @@ import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import com.example.microservicio_gestion_de_tareas_jpa.TaskStatus.TaskStatus;
