@@ -30,12 +30,7 @@ public class ReminderService {
             Fecha de vencimiento: %s
 
             Por favor, recuerda completarla antes de su fecha de vencimiento.
-            """.formatted(
-                task.getAssignedTo(),
-                task.getTitle(),
-                task.getDescription(),
-                task.getDueDate()
-            );
+            """.formatted(task.getAssignedTo(), task.getTitle(), task.getDescription(), task.getDueDate());
         
         emailService.sendEmail(task.getAssignedEmail(), subject, text);
     }
