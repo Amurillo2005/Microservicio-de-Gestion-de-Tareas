@@ -1,4 +1,37 @@
+
 services:
+  app:
+    build: .
+    container_name: microservicio-tareas-jpa
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    volumes:
+      - ./reports:/app/reports
+    environment:
+      TZ: America/Bogota
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:18
+    container_name: postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   rabbitmq:
     image: rabbitmq:4-management
     container_name: rabbitmq
@@ -18,4 +51,5 @@ services:
       retries: 5
 
 volumes:
+  postgres_data:
   rabbitmq_data:
