@@ -1,7 +1,6 @@
 package demo.microservicio_gestion_de_tareas_jdbc.Model;
 
 import java.time.LocalDateTime;
-
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
