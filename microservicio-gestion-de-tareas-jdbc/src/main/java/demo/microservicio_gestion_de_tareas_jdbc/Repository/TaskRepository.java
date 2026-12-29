@@ -24,12 +24,9 @@ public class TaskRepository {
         task.setStatus(TaskStatus.valueOf(rs.getString("status")));
         task.setAssignedTo(rs.getString("assigned_to"));
         task.setAssignedEmail(rs.getString("assigned_email"));
-
         Timestamp dueDate = rs.getTimestamp("due_date");
 
-        if (dueDate != null) {
-            task.setDueDate(dueDate.toLocalDateTime());
-        }
+        if (dueDate != null) task.setDueDate(dueDate.toLocalDateTime());
 
         return task;
     };
