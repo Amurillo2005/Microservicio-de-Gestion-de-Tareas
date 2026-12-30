@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 import demo.microservicio_gestion_de_tareas_jdbc.JobStatus.JobStatus;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public class JobRepository {
@@ -76,8 +77,9 @@ public class JobRepository {
     }
 
     public int recoverJobAbandoned(UUID id, JobStatus currentStatus, JobStatus newStatus, LocalDateTime nextAttemptAt, LocalDateTime currentDate){
+       Timestamp nextAttemptTimestamp = nextAttemptAt != null ? Timestamp.valueOf(nextAttemptAt) : null;
        String sql = "UPDATE jobs SET job_status = ?, locked_until = null, next_attempt_at = ? WHERE id = ? AND job_status = ? AND locked_until <= ?";
-       return jdbcTemplate.update(sql, newStatus.name(), Timestamp.valueOf(nextAttemptAt), id, currentStatus.name(), Timestamp.valueOf(currentDate));
+       return jdbcTemplate.update(sql, newStatus.name(), nextAttemptTimestamp, id, currentStatus.name(), Timestamp.valueOf(currentDate));
     }
 
     public List<Job> findJobsToRetry(JobStatus jobStatus, LocalDateTime currentDate){
@@ -88,5 +90,16 @@ public class JobRepository {
     public List<Job> findAbandonedJobs(JobStatus jobStatus, LocalDateTime currentDate){
         String sql = "SELECT * FROM jobs WHERE job_status = ? AND locked_until <= ?";
         return jdbcTemplate.query(sql, jobRowMapper, jobStatus.name(), Timestamp.valueOf(currentDate));
+    }
+
+    public int markJobAsPending(UUID id, JobStatus currentStatus){
+        String sql = "UPDATE jobs SET job_status = ?, next_attempt_at = null WHERE id = ? AND job_status = ?";
+        return jdbcTemplate.update(sql, JobStatus.PENDING.name(), id, currentStatus.name());
+    }
+
+    public Optional<Job> findById(UUID id){
+        String sql = "SELECT * FROM jobs WHERE id = ?";
+        List<Job> jobs = jdbcTemplate.query(sql, jobRowMapper, id);
+        return jobs.stream().findFirst();
     }
 }
