@@ -2,10 +2,8 @@ package demo.microservicio_gestion_de_tareas_jdbc.JobWorker;
 
 import java.util.Optional;
 import java.util.UUID;
-
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
-
 import demo.microservicio_gestion_de_tareas_jdbc.DTO.TaskDTO;
 import demo.microservicio_gestion_de_tareas_jdbc.JobType.JobType;
 import demo.microservicio_gestion_de_tareas_jdbc.Model.Job;
