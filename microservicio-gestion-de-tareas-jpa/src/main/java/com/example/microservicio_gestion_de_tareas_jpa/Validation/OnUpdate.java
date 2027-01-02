@@ -1,3 +1,5 @@
 package com.example.microservicio_gestion_de_tareas_jpa.Validation;
 
-public interface OnUpdate {}
+import jakarta.validation.groups.Default;
+
+public interface OnUpdate extends Default{}
